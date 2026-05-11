@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكرر الكلمات والملصقات</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+    color:white;
+    padding:20px;
+}
+
+/* الخلفية */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url("https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop") center center/cover no-repeat;
+    filter:brightness(0.35);
+    z-index:-2;
+}
+
+/* طبقة النيون */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(
+        135deg,
+        rgba(98,0,255,0.4),
+        rgba(0,183,255,0.2)
+    );
+    backdrop-filter:blur(4px);
+    z-index:-1;
+}
+
+/* الصندوق */
+.container{
+    width:100%;
+    max-width:850px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+/* العنوان */
+h1{
+    font-size:40px;
+    margin-bottom:25px;
+    text-align:center;
+    color:#9b87ff;
+    text-shadow:0 0 15px #7d5fff;
+}
+
+/* الحقول */
+input{
+    width:100%;
+    padding:16px;
+    margin-top:15px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.12);
+    color:white;
+    font-size:20px;
+    outline:none;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+/* الأزرار */
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+button{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:19px;
+    font-weight:bold;
+    transition:0.25s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.generate{
+    background:#6c5ce7;
+    color:white;
+    box-shadow:0 0 20px rgba(108,92,231,0.5);
+}
+
+.copy{
+    background:#00b894;
+    color:white;
+    box-shadow:0 0 20px rgba(0,184,148,0.5);
+}
+
+/* النتيجة */
+#output{
+    width:100%;
+    min-height:250px;
+    max-height:400px;
+    margin-top:25px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;
+    padding:20px;
+    font-size:24px;
+    overflow:auto;
+    color:#fff;
+    text-align:right;
+    box-shadow:inset 0 0 20px rgba(255,255,255,0.03);
+    white-space:pre-wrap;
+}
+
+/* الحركة */
+.line{
+    animation:fade 0.2s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* الجوال */
+@media(max-width:600px){
+
+    h1{
+        font-size:28px;
+    }
+
+    button{
+        font-size:16px;
+        padding:13px;
+    }
+
+    #output{
+        font-size:18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💀 مكرر الكلمات والملصقات</h1>
+
+<input type="text" id="text" placeholder="اكتب بالعربي أو English أو 😀🔥">
+
+<input type="number" id="count" placeholder="كم مرة تبي التكرار؟">
+
+<div class="buttons">
+    <button class="generate" onclick="كرر()">كرر</button>
+    <button class="copy" onclick="نسخ()">نسخ</button>
+</div>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+let finalText = "";
+
+function كرر(){
+
+    let text = document.getElementById("text").value.trim();
+    let count = parseInt(document.getElementById("count").value);
+
+    if(!text || isNaN(count) || count <= 0){
+        alert("اكتب النص وحدد العدد");
+        return;
+    }
+
+    if(count > 1000000){
+        alert("الحد الأقصى 1,000,000");
+        return;
+    }
+
+    let arr = [];
+
+    for(let i = 0; i < count; i++){
+        arr.push(text);
+    }
+
+    finalText = arr.join("\n");
+
+    document.getElementById("output").innerHTML =
+    `<div class="line">${finalText.replace(/\n/g,"<br>")}</div>`;
+}
+
+function نسخ(){
+
+    if(finalText.trim() === ""){
+        alert("ما فيه شيء للنسخ");
+        return;
+    }
+
+    navigator.clipboard.writeText(finalText)
+    .then(()=>{
+        alert("تم النسخ!");
+    })
+    .catch(()=>{
+        alert("فشل النسخ");
+    });
+}
+
+</script>
+
+</body>
+</html>
